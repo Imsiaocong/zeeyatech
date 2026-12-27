@@ -25,14 +25,14 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
       )}
     >
       <a href="#" className="text-2xl font-extrabold tracking-tight text-slate-950 no-underline dark:text-white">
-        智鸭<span className="text-blue-600">科技</span>
+        Zeeya<span className="text-blue-600 dark:text-blue-400">Tech</span>
       </a>
-      <ul className="hidden md:flex gap-8 list-none">
+      <ul className="hidden md:flex gap-5 lg:gap-8 list-none">
         {[
-          ['#tools', '数据标注工具'],
-          ['#ai', 'AI 赋能'],
-          ['#cases', '合作单位'],
-          ['#cta', '联系我们'],
+          ['#tools', 'Annotation tools'],
+          ['#ai', 'AI assistance'],
+          ['#cases', 'Partners'],
+          ['#cta', 'Contact'],
         ].map(([href, label]) => (
           <li key={href}>
             <a
@@ -51,19 +51,20 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
           type="button"
           onClick={onToggleTheme}
           className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-700 transition-colors hover:border-blue-300 hover:text-blue-600 dark:border-white/15 dark:bg-white/5 dark:text-neutral-200 dark:hover:border-white/30 dark:hover:text-white"
-          aria-label={isDark ? '切换到浅色模式' : '切换到暗色模式'}
-          title={isDark ? '浅色模式' : '暗色模式'}
+          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={isDark ? 'Light mode' : 'Dark mode'}
         >
           {isDark ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
         </button>
         <a
           href="http://127.0.0.1:10500"
+          aria-label="Sign in to the annotation platform"
           target="_blank"
           rel="noopener noreferrer"
           className="relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-br from-blue-500 to-purple-500 px-4 py-2.5 text-sm font-semibold text-white no-underline shadow-[0_0_24px_rgba(59,130,246,0.35),0_0_60px_rgba(168,85,247,0.15)] transition-transform duration-250 transition-shadow duration-350 before:absolute before:inset-[-2px] before:-z-10 before:rounded-[inherit] before:bg-gradient-to-br before:from-blue-500 before:via-purple-500 before:to-cyan-400 before:opacity-50 before:blur-[12px] hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(59,130,246,0.55),0_0_80px_rgba(168,85,247,0.25)] sm:px-6"
         >
           <Play className="size-4" />
-          <span className="hidden sm:inline">登录标注平台</span>
+          <span>Sign in</span>
         </a>
       </div>
     </nav>

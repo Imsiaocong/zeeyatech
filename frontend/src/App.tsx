@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
-import { SplineHero } from '@/components/SplineHero';
 import { Stats } from '@/components/Stats';
 import { ToolsSection } from '@/components/ToolsSection';
 import { AISection } from '@/components/AISection';
@@ -39,7 +38,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-transparent text-slate-900 transition-colors duration-500 dark:bg-black dark:text-neutral-100">
       <Navbar isDark={isDark} onToggleTheme={() => setIsDark((current) => !current)} />
-      {isDark ? <SplineHero /> : <Hero />}
+      <Hero />
       <Stats />
       <ToolsSection />
       <AISection />

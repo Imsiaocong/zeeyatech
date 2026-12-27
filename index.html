@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>智鸭科技 DataForge - 智能数据工程平台</title>
+<title>ZeeyaTech DataForge | AI Data Annotation Platform</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -25,10 +25,10 @@ body{
   line-height:1.6;
 }
 
-/* ===== 全屏粒子 Canvas ===== */
+/* ===== Full-screen particle canvas ===== */
 #three-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
 
-/* ===== 毛玻璃通用 ===== */
+/* ===== Shared glass effect ===== */
 .glass{
   background:var(--glass-bg);
   backdrop-filter:blur(var(--glass-blur)) saturate(1.4);
@@ -36,7 +36,7 @@ body{
   border:1px solid var(--glass-border);
 }
 
-/* ===== 导航 ===== */
+/* ===== Navigation ===== */
 .nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
   padding:0 2rem;height:72px;display:flex;align-items:center;
@@ -113,7 +113,7 @@ body{
 }
 .btn-solid:hover{background:#e2e8f0;transform:translateY(-1px)}
 
-/* ===== 统计数字 ===== */
+/* ===== Statistics ===== */
 .stats{
   position:relative;z-index:1;display:flex;justify-content:center;gap:4rem;
   padding:4rem 2rem;flex-wrap:wrap;
@@ -123,7 +123,7 @@ body{
 .stat-num .unit{font-size:1.2rem;color:var(--c-muted);font-weight:500}
 .stat-label{font-size:.85rem;color:var(--c-muted);margin-top:.25rem}
 
-/* ===== 卡片区 ===== */
+/* ===== Tool cards ===== */
 .section{position:relative;z-index:1;padding:6rem 2rem;max-width:1200px;margin:0 auto}
 .section-title{text-align:center;margin-bottom:1rem;font-size:2rem;font-weight:800;letter-spacing:-.03em}
 .section-sub{text-align:center;color:var(--c-muted);max-width:640px;margin:0 auto 3.5rem;font-size:1rem}
@@ -147,7 +147,7 @@ body{
   justify-content:center;font-size:1.25rem;margin-bottom:1.25rem;font-weight:700;
 }
 
-/* ===== AI 能力 ===== */
+/* ===== AI features ===== */
 .ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
 @media(max-width:768px){.ai-grid{grid-template-columns:1fr}}
 .ai-steps{display:flex;flex-direction:column;gap:2rem}
@@ -181,7 +181,7 @@ body{
 .ai-orb span{font-size:2rem;font-weight:900;color:var(--c-accent);letter-spacing:-.04em}
 .ai-label{margin-top:1.5rem;font-weight:600;color:var(--c-muted);font-size:.9rem;letter-spacing:.05em}
 
-/* ===== 合作案例 ===== */
+/* ===== Partners and projects ===== */
 .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
 .case{
   border-radius:1.25rem;padding:2rem;position:relative;overflow:hidden;
@@ -202,7 +202,7 @@ body{
 .cta h2{font-size:clamp(2rem,4vw,3rem);font-weight:900;letter-spacing:-.03em;margin-bottom:1rem}
 .cta p{color:var(--c-muted);max-width:480px;margin:0 auto 2.5rem;font-size:1rem}
 
-/* ===== 页脚 ===== */
+/* ===== Footer ===== */
 .footer{
   position:relative;z-index:1;border-top:1px solid var(--c-border);
   padding:3rem 2rem;display:flex;justify-content:space-between;
@@ -224,8 +224,11 @@ body{
 @keyframes orbSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 
 /* ===== Responsive ===== */
-@media(max-width:768px){
+@media(max-width:960px){
   .nav-links{display:none}
+}
+@media(max-width:768px){
+  .nav{padding:0 1rem}
   .stats{gap:2.5rem}
   .cards,.cases{grid-template-columns:1fr}
 }
@@ -233,122 +236,122 @@ body{
 </head>
 <body>
 
-<!-- ===== Three.js 3D 背景 ===== -->
+<!-- ===== Three.js background ===== -->
 <div id="three-bg"></div>
 
-<!-- ===== 导航栏（毛玻璃） ===== -->
+<!-- ===== Navigation bar ===== -->
 <nav class="nav" id="nav">
-  <a href="#" class="nav-logo">智鸭<span>科技</span></a>
+  <a href="#" class="nav-logo">Zeeya<span>Tech</span></a>
   <ul class="nav-links">
-    <li><a href="#tools">数据标注工具</a></li>
-    <li><a href="#ai">AI 赋能</a></li>
-    <li><a href="#cases">合作案例</a></li>
-    <li><a href="#cta">联系我们</a></li>
+    <li><a href="#tools">Annotation tools</a></li>
+    <li><a href="#ai">AI assistance</a></li>
+    <li><a href="#cases">Partners and projects</a></li>
+    <li><a href="#cta">Contact us</a></li>
   </ul>
   <a href="http://127.0.0.1:10500" target="_blank" class="btn-login">
     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/><path d="m10 8-3-2v4l3-2Z"/></svg>
-    登录标注平台
+    Sign in
   </a>
 </nav>
 
 <!-- ===== Hero ===== -->
 <section class="hero">
-  <div class="hero-badge glass">◆&nbsp;&nbsp;智能数据工程平台</div>
-  <h1>以数据定义<br><span class="grad">智能边界</span></h1>
-  <p class="hero-sub">使用最新、最快、最准的工具，构建 99% 的高质量数据集。助力数据生产低成本、高精度、快产出。</p>
+  <div class="hero-badge glass">◆&nbsp;&nbsp;AI data annotation platform</div>
+  <h1>Better training data<br><span class="grad">for your AI models</span></h1>
+  <p class="hero-sub">Build accurate training datasets faster and at a lower cost with AI-assisted annotation and quality checks.</p>
   <div class="hero-actions">
-    <a href="login.html" target="_blank" class="btn-ghost glass">免费试用平台</a>
-    <a href="#cta" class="btn-solid">预约专家演示</a>
+    <a href="login.html" target="_blank" class="btn-ghost glass">Try it free</a>
+    <a href="#cta" class="btn-solid">Request a demo</a>
   </div>
 </section>
 
-<!-- ===== 统计数据 ===== -->
+<!-- ===== Statistics ===== -->
 <div class="stats">
   <div class="stat">
-    <div class="stat-num" data-target="6.8">0<span class="unit"> 倍</span></div>
-    <div class="stat-label">节省数据工程时长</div>
+    <div class="stat-num" data-target="6.8">0<span class="unit">×</span></div>
+    <div class="stat-label">Faster data preparation</div>
   </div>
   <div class="stat">
-    <div class="stat-num" data-target="99.8">0<span class="unit"> %</span></div>
-    <div class="stat-label">最高实现准确率</div>
+    <div class="stat-num" data-target="99.8">0<span class="unit">%</span></div>
+    <div class="stat-label">Peak annotation accuracy</div>
   </div>
   <div class="stat">
-    <div class="stat-num" data-target="70">0<span class="unit"> %</span></div>
-    <div class="stat-label">缩短审核耗时</div>
+    <div class="stat-num" data-target="70">0<span class="unit">%</span></div>
+    <div class="stat-label">Less time spent on review</div>
   </div>
 </div>
 
-<!-- ===== 数据标注工具 ===== -->
+<!-- ===== Annotation tools ===== -->
 <section class="section" id="tools">
-  <h2 class="section-title reveal">专业的数据标注工具</h2>
-  <p class="section-sub reveal">针对不同场景特殊定制，易上手的同时保证专业度。涵盖从传统视觉到前沿多模态、RLHF 的完整工具链。</p>
+  <h2 class="section-title reveal">Data annotation tools</h2>
+  <p class="section-sub reveal">Choose tools for computer vision, multimodal AI and reinforcement learning from human feedback (RLHF).</p>
 
   <div class="cards">
     <div class="card glass reveal">
       <div class="card-glow" style="top:-40px;left:-40px;background:var(--c-accent)"></div>
       <div class="card-icon" style="background:rgba(59,130,246,.12);color:var(--c-accent)">◧</div>
-      <h3>图像与视频标注</h3>
-      <p>包含矩形框、多边形、关键点等多种标签类型，支持图像目标检测、语义分割、OCR 及多模态视频跟踪标注。</p>
+      <h3>Image and video annotation</h3>
+      <p>Use bounding boxes, polygons and keypoints for object detection, semantic segmentation, optical character recognition (OCR) and video tracking.</p>
     </div>
     <div class="card glass reveal">
       <div class="card-glow" style="top:-40px;right:-40px;background:var(--c-accent2)"></div>
       <div class="card-icon" style="background:rgba(168,85,247,.12);color:var(--c-accent2)">◇</div>
-      <h3>3D 点云与 4D 标注</h3>
-      <p>提供自动驾驶级别的空间标注方案，支持激光雷达点云、时序穿梭以及传感器多源融合校准。</p>
+      <h3>3D and 4D annotation</h3>
+      <p>Label LiDAR point clouds, track objects across frames and align data from multiple sensors for autonomous driving.</p>
     </div>
     <div class="card glass reveal">
       <div class="card-glow" style="bottom:-40px;left:-40px;background:var(--c-accent3)"></div>
       <div class="card-icon" style="background:rgba(34,211,238,.12);color:var(--c-accent3)">⬡</div>
-      <h3>大模型 RLHF 标注</h3>
-      <p>专为大语言模型微调设计的对话收集、排序投票、多维度反馈等对齐微调工作流支撑工具。</p>
+      <h3>Human feedback for LLMs</h3>
+      <p>Collect conversations, rank responses and rate them across multiple criteria to fine-tune large language models.</p>
     </div>
     <div class="card glass reveal">
       <div class="card-glow" style="top:-40px;left:-40px;background:#f97316"></div>
       <div class="card-icon" style="background:rgba(249,115,22,.12);color:#f97316">♬</div>
-      <h3>音频音素标注</h3>
-      <p>覆盖语音识别 ASR、TTS 发音人标注、音频情感分析等多种音频数据处理场景。</p>
+      <h3>Audio and phoneme annotation</h3>
+      <p>Label speech, speakers and emotions for automatic speech recognition, text-to-speech synthesis and sentiment analysis.</p>
     </div>
     <div class="card glass reveal">
       <div class="card-glow" style="bottom:-40px;right:-40px;background:#ec4899"></div>
       <div class="card-icon" style="background:rgba(236,72,153,.12);color:#ec4899">¶</div>
-      <h3>文本标注工具</h3>
-      <p>支持 NER 命名实体识别、文本分类、情感分析、关系抽取及文本翻译对齐等任务。</p>
+      <h3>Text annotation</h3>
+      <p>Identify named entities, classify text, analyze sentiment, extract relationships and align translations.</p>
     </div>
     <div class="card glass reveal">
       <div class="card-glow" style="bottom:-40px;left:50%;background:#10b981"></div>
       <div class="card-icon" style="background:rgba(16,185,129,.12);color:#10b981">▶</div>
-      <h3>视频多模态标注</h3>
-      <p>融合视觉、语言、音频的跨模态标注方案，满足大模型训练对多模态数据的需求。</p>
+      <h3>Multimodal video annotation</h3>
+      <p>Align labels across video frames, text and audio to prepare training data for multimodal models.</p>
     </div>
   </div>
 </section>
 
-<!-- ===== AI 赋能 ===== -->
+<!-- ===== AI assistance ===== -->
 <section class="section" id="ai">
-  <h2 class="section-title reveal">AI 赋能数据工程自动化</h2>
-  <p class="section-sub reveal">集合 N+ 前沿大模型，用智能标注助力数据生产的低成本、高精度、快产出。</p>
+  <h2 class="section-title reveal">AI-assisted data preparation</h2>
+  <p class="section-sub reveal">AI models suggest labels and flag potential errors so your team can focus on the examples that need closer review.</p>
 
   <div class="ai-grid">
     <div class="ai-steps">
       <div class="step reveal">
         <div class="step-num glass" style="background:rgba(59,130,246,.1);color:var(--c-accent)">01</div>
         <div>
-          <h4>智能预标注</h4>
-          <p>基于大模型 2.0 的智能标注，零样本全场景适配，一键分割全图、点选交互式标注，提效数十倍。</p>
+          <h4>Automatic pre-labeling</h4>
+          <p>Use zero-shot models to segment a whole image in one click, then select individual objects to refine the labels.</p>
         </div>
       </div>
       <div class="step reveal">
         <div class="step-num glass" style="background:rgba(168,85,247,.1);color:var(--c-accent2)">02</div>
         <div>
-          <h4>智能工具辅助</h4>
-          <p>以最简单的交互获得最精准的标注结果，在目标检测与语义分割场景可达到 95% 以上准确率。</p>
+          <h4>Interactive annotation</h4>
+          <p>AI-assisted tools can achieve over 95% accuracy on object detection and semantic segmentation tasks.</p>
         </div>
       </div>
       <div class="step reveal">
         <div class="step-num glass" style="background:rgba(34,211,238,.1);color:var(--c-accent3)">03</div>
         <div>
-          <h4>智能质检审核</h4>
-          <p>快速定位漏标、错标等问题，筛选可疑数据人工复核，缩短 70% 传统人力审核耗时。</p>
+          <h4>Automated quality checks</h4>
+          <p>Flag missing or incorrect labels for human review and cut manual review time by 70%.</p>
         </div>
       </div>
     </div>
@@ -359,59 +362,59 @@ body{
   </div>
 </section>
 
-<!-- ===== 合作案例 ===== -->
+<!-- ===== Partners and projects ===== -->
 <section class="section" id="cases">
-  <h2 class="section-title reveal">合作案例</h2>
-  <p class="section-sub reveal">覆盖自动驾驶、多模态大模型、NLP 等前沿领域的落地实践。</p>
+  <h2 class="section-title reveal">Partners and projects</h2>
+  <p class="section-sub reveal">Our partners include PETKIT and Datatang. Explore selected projects in autonomous driving, language processing and multimodal AI.</p>
 
   <div class="cases">
     <div class="case glass reveal">
-      <span class="case-tag" style="background:rgba(59,130,246,.12);color:var(--c-accent)">自动驾驶</span>
-      <h4>自动驾驶数据标注</h4>
-      <p>采用成熟的 Docker 私有化部署方案，一周内完成从部署到调通应用的全流程，兼顾数据安全和生产效率。</p>
+      <span class="case-tag" style="background:rgba(59,130,246,.12);color:var(--c-accent)">Autonomous driving</span>
+      <h4>Road scene annotation</h4>
+      <p>We deployed and tested a private Docker environment in one week so the team could annotate driving data on its own infrastructure.</p>
     </div>
     <div class="case glass reveal">
       <span class="case-tag" style="background:rgba(168,85,247,.12);color:var(--c-accent2)">NLP</span>
-      <h4>推特评论情感分析</h4>
-      <p>针对业务场景使用 SOTA 算法模型进行多语种文本标注，快速补足中英文 OCR 识别能力。</p>
+      <h4>Sentiment analysis for Twitter replies</h4>
+      <p>We used language models to annotate multilingual comments for sentiment analysis and improve OCR for Chinese and English text.</p>
     </div>
     <div class="case glass reveal">
       <span class="case-tag" style="background:rgba(34,211,238,.12);color:var(--c-accent3)">OCR</span>
-      <h4>街景多语种 OCR</h4>
-      <p>调度成品数据集匹配韩语、日语等语种 OCR 需求，原本数月的工作两周内完成交付。</p>
+      <h4>Multilingual street sign recognition</h4>
+      <p>We sourced existing datasets for Korean, Japanese and other languages, delivering the OCR data in two weeks instead of several months.</p>
     </div>
     <div class="case glass reveal">
-      <span class="case-tag" style="background:rgba(16,185,129,.12);color:#10b981">多模态</span>
-      <h4>多模态数据集建设</h4>
-      <p>实景采集拍摄后使用智能化标注工具进行连续帧的多模态标注，数据生产效率提升数倍。</p>
+      <span class="case-tag" style="background:rgba(16,185,129,.12);color:#10b981">Multimodal AI</span>
+      <h4>Building a multimodal dataset</h4>
+      <p>We captured real-world footage and used AI to label consecutive frames across modalities, increasing annotation throughput severalfold.</p>
     </div>
   </div>
 </section>
 
 <!-- ===== CTA ===== -->
 <section class="cta" id="cta">
-  <h2 class="reveal">在这里，开启您 AI 工程的<br>第一步</h2>
-  <p class="reveal">免费注册体验智能数据工程平台，或联系专家获取方案。</p>
+  <h2 class="reveal">Start your AI data project</h2>
+  <p class="reveal">Sign up for free or talk to our team about your data requirements.</p>
   <div class="hero-actions reveal">
     <a href="login.html" target="_blank" class="btn-login" style="font-size:1rem;padding:.85rem 2.5rem">
       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/><path d="m10 8-3-2v4l3-2Z"/></svg>
-      进入标注平台
+      Open the annotation platform
     </a>
   </div>
 </section>
 
-<!-- ===== 页脚 ===== -->
+<!-- ===== Footer ===== -->
 <footer class="footer">
-  <div class="footer-copy">&copy; 2026 智鸭科技. Your Data Partner In The AI Industry.</div>
+  <div class="footer-copy">&copy; 2026 ZeeyaTech. Your AI data partner.</div>
   <div class="footer-links">
-    <a href="#">隐私协议</a>
-    <a href="#">服务条款</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
   </div>
 </footer>
 
 <script type="module">
 /* =======================================================================
-   1. Three.js 3D 背景 — 智鸭科技 LOGO 线框模型 + 粒子
+   1. Three.js background with the ZeeyaTech wireframe logo and particles
    ======================================================================= */
 import * as THREE from 'three';
 
@@ -427,7 +430,7 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 container.appendChild(renderer.domElement);
 
-/* ---- 背景浮动粒子 ---- */
+/* ---- Floating particles ---- */
 const starsGeo = new THREE.BufferGeometry();
 const starsCount = 300;
 const starsPos = new Float32Array(starsCount * 3);
@@ -452,11 +455,11 @@ const starsMat = new THREE.PointsMaterial({
 const stars = new THREE.Points(starsGeo, starsMat);
 scene.add(stars);
 
-/* ---- 解压并构建 LOGO 线框模型 ---- */
+/* ---- Decompress and build the wireframe logo ---- */
 let logoGroup;
 
 async function buildLogo() {
-  // hex → bytes → gzip 解压
+  // Convert hex to bytes and decompress with gzip
   const hex = LOGO_MODEL_DATA;
   const bytes = new Uint8Array(hex.length / 2);
   for (let i = 0; i < hex.length; i += 2) bytes[i / 2] = parseInt(hex.substr(i, 2), 16);
@@ -468,7 +471,7 @@ async function buildLogo() {
   const buf = await new Response(ds.readable).arrayBuffer();
   const data = JSON.parse(new TextDecoder().decode(buf));
 
-  // 反量化
+  // Dequantize vertex positions
   const deq = (v, lo, hi) => lo + (v / 65535) * (hi - lo);
   const positions = new Float32Array(data.vert_count * 3);
   for (let i = 0; i < data.vert_count; i++) {
@@ -482,13 +485,13 @@ async function buildLogo() {
   geo.setIndex(data.faces);
   geo.computeVertexNormals();
 
-  // 主线条层
+  // Wireframe layer
   const mat = new THREE.MeshBasicMaterial({
     color: 0x4488ee, wireframe: true, transparent: true, opacity: 0.55, depthWrite: false
   });
   const mesh = new THREE.Mesh(geo, mat);
 
-  // 发光层
+  // Glow layer
   const glowMat = new THREE.MeshBasicMaterial({
     color: 0x66aaff, wireframe: true, transparent: true, opacity: 0.18, depthWrite: false
   });
@@ -496,7 +499,7 @@ async function buildLogo() {
   glowMesh.scale.setScalar(1.015);
   mesh.add(glowMesh);
 
-  // 居中缩放
+  // Center and scale the mesh
   const s = data.scale * 1.8;
   mesh.scale.setScalar(s);
   mesh.position.set(-data.center[0] * s, -data.center[1] * s, -data.center[2] * s);
@@ -505,23 +508,23 @@ async function buildLogo() {
   scene.add(mesh);
 }
 
-buildLogo().catch(() => console.warn('LOGO 模型构建失败，将以纯粒子背景显示'));
+buildLogo().catch(() => console.warn('Could not render the logo. Showing the particle background only.'));
 
-/* ---- 鼠标交互 ---- */
+/* ---- Mouse interaction ---- */
 const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
 window.addEventListener('mousemove', (e) => {
   mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
   mouse.ty = -(e.clientY / window.innerHeight) * 2 + 1;
 });
 
-/* ---- 响应式 ---- */
+/* ---- Resize handling ---- */
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-/* ---- 动画循环 ---- */
+/* ---- Animation loop ---- */
 function animate() {
   requestAnimationFrame(animate);
 
@@ -544,13 +547,13 @@ animate();
 
 <script>
 /* =======================================================================
-   2. 导航滚动效果
+   2. Navigation on scroll
    ======================================================================= */
 const nav=document.getElementById('nav');
 window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)});
 
 /* =======================================================================
-   3. Scroll reveal（IntersectionObserver）
+   3. Scroll reveal (IntersectionObserver)
    ======================================================================= */
 const io=new IntersectionObserver((entries)=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}});
@@ -558,7 +561,7 @@ const io=new IntersectionObserver((entries)=>{
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 /* =======================================================================
-   4. 数字滚动动画
+   4. Animated statistics
    ======================================================================= */
 const statIO=new IntersectionObserver((entries)=>{
   entries.forEach(e=>{

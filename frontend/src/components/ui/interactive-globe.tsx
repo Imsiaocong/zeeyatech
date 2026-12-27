@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useRef, useEffect, useCallback, useState } from "react";
+import { useRef, useEffect, useCallback } from "react";
 
 interface GlobeProps {
   className?: string;
@@ -15,16 +15,16 @@ interface GlobeProps {
 }
 
 const DEFAULT_MARKERS = [
-  { lat: 37.78, lng: -122.42, label: "现场采集" },
-  { lat: 51.51, lng: -0.13, label: "数据质检" },
-  { lat: 35.68, lng: 139.69, label: "图像标注" },
-  { lat: -33.87, lng: 151.21, label: "视频追踪" },
-  { lat: 1.35, lng: 103.82, label: "多模态数据" },
-  { lat: 55.76, lng: 37.62, label: "3D 点云" },
-  { lat: -23.55, lng: -46.63, label: "语音采集" },
-  { lat: 19.43, lng: -99.13, label: "OCR 标注" },
-  { lat: 28.61, lng: 77.21, label: "文本标注" },
-  { lat: 36.19, lng: 44.01, label: "数据交付" },
+  { lat: 37.78, lng: -122.42, label: "Field collection" },
+  { lat: 51.51, lng: -0.13, label: "Quality checks" },
+  { lat: 35.68, lng: 139.69, label: "Image labeling" },
+  { lat: -33.87, lng: 151.21, label: "Video tracking" },
+  { lat: 1.35, lng: 103.82, label: "Multimodal data" },
+  { lat: 55.76, lng: 37.62, label: "3D point clouds" },
+  { lat: -23.55, lng: -46.63, label: "Speech collection" },
+  { lat: 19.43, lng: -99.13, label: "OCR labeling" },
+  { lat: 28.61, lng: 77.21, label: "Text labeling" },
+  { lat: 36.19, lng: 44.01, label: "Data delivery" },
 ];
 
 const DEFAULT_CONNECTIONS: { from: [number, number]; to: [number, number] }[] =
@@ -137,9 +137,13 @@ export function InteractiveGlobe({
     const dpr = window.devicePixelRatio || 1;
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    ctx.scale(dpr, dpr);
+    const widthPx = Math.round(w * dpr);
+    const heightPx = Math.round(h * dpr);
+    if (canvas.width !== widthPx || canvas.height !== heightPx) {
+      canvas.width = widthPx;
+      canvas.height = heightPx;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const cx = w / 2;
     const cy = h / 2;
@@ -236,6 +240,10 @@ export function InteractiveGlobe({
       ctx.fill();
     }
 
+    const labels: { left: number; right: number; y: number }[] = [];
+    const dark = document.documentElement.classList.contains("dark");
+    ctx.font = "500 12px system-ui, sans-serif";
+    ctx.lineJoin = "round";
     for (const marker of markers) {
       let [x, y, z] = latLngToXYZ(marker.lat, marker.lng, radius);
       [x, y, z] = rotateX(x, y, z, rx);
@@ -258,9 +266,16 @@ export function InteractiveGlobe({
       ctx.fill();
 
       if (marker.label) {
-        ctx.font = "10px system-ui, sans-serif";
-        ctx.fillStyle = markerColor.replace("1)", "0.6)");
-        ctx.fillText(marker.label, sx + 8, sy + 3);
+        const width = ctx.measureText(marker.label).width;
+        const left = sx + 8 + width < w ? sx + 8 : sx - 8 - width;
+        const right = left + width;
+        if (labels.some(l => Math.abs(l.y - sy) < 14 && l.left < right + 4 && l.right > left - 4)) continue;
+        labels.push({ left, right, y: sy });
+        ctx.strokeStyle = dark ? "#020617" : "#f8fafc";
+        ctx.lineWidth = 3;
+        ctx.strokeText(marker.label, left, sy + 3);
+        ctx.fillStyle = dark ? "#bae6fd" : "#1e40af";
+        ctx.fillText(marker.label, left, sy + 3);
       }
     }
 
@@ -307,11 +322,13 @@ export function InteractiveGlobe({
   return (
     <canvas
       ref={canvasRef}
-      className={cn("w-full h-full cursor-grab active:cursor-grabbing", className)}
-      style={{ width: size, height: size }}
+      aria-label="Interactive globe showing data collection, annotation and quality checks"
+      className={cn("w-full aspect-square cursor-grab active:cursor-grabbing", className)}
+      style={{ maxWidth: size }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
     />
   );
 }

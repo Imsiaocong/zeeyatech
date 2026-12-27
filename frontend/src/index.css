@@ -42,19 +42,6 @@ html.dark body {
   border-color: rgba(255, 255, 255, 0.1);
 }
 
-.spline-loader {
-  width: 36px;
-  height: 36px;
-  border: 2px solid rgba(255, 255, 255, 0.18);
-  border-top-color: #ffffff;
-  border-radius: 9999px;
-  animation: splineSpin 0.8s linear infinite;
-}
-
-@keyframes splineSpin {
-  to { transform: rotate(360deg); }
-}
-
 .reveal {
   opacity: 0;
   transform: translateY(40px);

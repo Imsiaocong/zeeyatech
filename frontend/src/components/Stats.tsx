@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 const statsData = [
-  { value: 6.8, suffix: ' 倍', label: '节省数据工程时长', decimals: 1 },
-  { value: 99.8, suffix: ' %', label: '最高实现准确率', decimals: 1 },
-  { value: 70, suffix: ' %', label: '缩短审核耗时', decimals: 0 },
+  { value: 6.8, suffix: '×', label: 'Faster data preparation', decimals: 1 },
+  { value: 99.8, suffix: '%', label: 'Peak annotation accuracy', decimals: 1 },
+  { value: 70, suffix: '%', label: 'Less time spent on review', decimals: 0 },
 ];
 
 function AnimatedStat({ target, suffix, label, decimals }: { target: number; suffix: string; label: string; decimals: number }) {
@@ -41,9 +41,9 @@ function AnimatedStat({ target, suffix, label, decimals }: { target: number; suf
     <div ref={ref} className="text-center animate-fade-up [animation-delay:500ms]">
       <div className="text-[3rem] font-extrabold tracking-tight">
         {val.toFixed(decimals)}
-        <span className="text-[1.2rem] text-slate-400 font-medium">{suffix}</span>
+        <span className="text-[1.2rem] text-slate-600 dark:text-slate-300 font-medium">{suffix}</span>
       </div>
-      <div className="text-sm text-slate-400 mt-1">{label}</div>
+      <div className="text-sm text-slate-600 dark:text-slate-300 mt-1">{label}</div>
     </div>
   );
 }
