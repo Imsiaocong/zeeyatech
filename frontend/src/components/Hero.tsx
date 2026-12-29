@@ -1,4 +1,5 @@
 import { InteractiveGlobe } from '@/components/ui/interactive-globe';
+import { SampleContact } from '@/components/SampleContact';
 
 export function Hero() {
   return (
@@ -19,9 +20,8 @@ export function Hero() {
             <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-9 animate-fade-up [animation-delay:250ms]">
               We collect real-world data for AI teams. Our annotators use AI to apply initial labels, refine them by hand and check each dataset before delivery.
             </p>
-            <div className="flex gap-3 flex-wrap mb-12 animate-fade-up [animation-delay:400ms]">
-              <a href="login.html" target="_blank" rel="noopener noreferrer" className="px-5 sm:px-7 py-3 rounded-full text-sm font-semibold text-white bg-slate-950 dark:bg-blue-600 no-underline shadow-lg shadow-slate-900/15 transition-all hover:-translate-y-0.5 hover:bg-blue-600 dark:hover:bg-blue-500">Open platform</a>
-              <a href="#cta" className="px-5 sm:px-7 py-3 rounded-full text-sm font-semibold text-slate-700 no-underline border border-slate-200 bg-white dark:border-white/20 dark:bg-white/5 dark:text-slate-100 transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-600 dark:hover:text-blue-300">Request a plan</a>
+            <div className="mb-12 animate-fade-up [animation-delay:400ms]">
+              <SampleContact showDetailsLink />
             </div>
             <div className="flex justify-between max-w-md gap-2 text-slate-950 dark:text-white">
               <div><p className="text-2xl sm:text-3xl font-extrabold">150+</p><p className="text-xs text-slate-600 dark:text-slate-300 mt-1">Collection sites</p></div>

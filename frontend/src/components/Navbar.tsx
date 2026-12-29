@@ -24,7 +24,7 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
         scrolled && 'border-b border-slate-200/80 bg-white/85 backdrop-blur-[16px] dark:border-white/10 dark:bg-black/85'
       )}
     >
-      <a href="#" className="text-2xl font-extrabold tracking-tight text-slate-950 no-underline dark:text-white">
+      <a href="#" className="text-lg min-[375px]:text-2xl font-extrabold tracking-tight text-slate-950 no-underline dark:text-white">
         Zeeya<span className="text-blue-600 dark:text-blue-400">Tech</span>
       </a>
       <ul className="hidden md:flex gap-5 lg:gap-8 list-none">
@@ -47,6 +47,9 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
         ))}
       </ul>
       <div className="flex items-center gap-2 sm:gap-3">
+        <a href="#cta" className="md:hidden py-2 text-sm font-medium hover:text-blue-600 dark:hover:text-blue-300">
+          Contact
+        </a>
         <button
           type="button"
           onClick={onToggleTheme}
@@ -63,7 +66,7 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
           rel="noopener noreferrer"
           className="relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-br from-blue-500 to-purple-500 px-4 py-2.5 text-sm font-semibold text-white no-underline shadow-[0_0_24px_rgba(59,130,246,0.35),0_0_60px_rgba(168,85,247,0.15)] transition-transform duration-250 transition-shadow duration-350 before:absolute before:inset-[-2px] before:-z-10 before:rounded-[inherit] before:bg-gradient-to-br before:from-blue-500 before:via-purple-500 before:to-cyan-400 before:opacity-50 before:blur-[12px] hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(59,130,246,0.55),0_0_80px_rgba(168,85,247,0.25)] sm:px-6"
         >
-          <Play className="size-4" />
+          <Play className="hidden sm:block size-4" />
           <span>Sign in</span>
         </a>
       </div>

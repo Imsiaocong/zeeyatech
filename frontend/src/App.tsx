@@ -19,6 +19,10 @@ export default function App() {
   }, [isDark]);
 
   useEffect(() => {
+    // The browser can resolve a shared fragment before React mounts its target.
+    const sectionId = window.location.hash.slice(1);
+    if (sectionId) document.getElementById(sectionId)?.scrollIntoView({ behavior: 'instant' });
+
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
