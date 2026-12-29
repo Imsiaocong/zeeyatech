@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320">
+  <defs>
+    <linearGradient id="sea" x1=".1" y1=".1" x2=".85" y2="1">
+      <stop stop-color="#145974"/><stop offset=".55" stop-color="#087e95"/><stop offset="1" stop-color="#27b4b7"/>
+    </linearGradient>
+    <linearGradient id="foam">
+      <stop stop-color="#b5ffff" stop-opacity="0"/><stop offset=".6" stop-color="#b5ffff" stop-opacity=".35"/><stop offset="1" stop-color="white" stop-opacity=".95"/>
+    </linearGradient>
+    <filter id="ripple" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".055 .24" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="spray" x="-20%" y="-50%" width="140%" height="200%">
+      <feTurbulence type="fractalNoise" baseFrequency=".14" numOctaves="3" result="chop"/>
+      <feDisplacementMap in="SourceGraphic" in2="chop" scale="19" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="decks" width="33" height="11" patternUnits="userSpaceOnUse">
+      <path d="M0 0H33V11H0Z" stroke="#112d40" fill="none" stroke-width="2"/>
+      <path d="M2 2h29M2 3v6" stroke="#fff" stroke-opacity=".55"/>
+      <path d="M2 9h29" stroke="#0b2038" stroke-opacity=".65" stroke-width="2"/>
+    </pattern>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#bcf6ff" stroke-opacity=".16" />
+    </pattern>
+    <path id="hull" d="M-149-22Q-146-31-125-32H95Q134-31 158 0Q134 31 95 32H-125Q-146 31-149 22Z"/>
+  </defs>
+  <path fill="url(#sea)" d="M0 0H900V320H0Z"/>
+  <g transform="rotate(-21 450 160)" fill="none" stroke="#cdfbff" opacity=".13">
+    <path d="M-50 40Q44 90 208 84T540 62T950 72M-50 48Q44 98 208 92T540 70T950 80 M-60 220Q341 134 541 230T990 240M-66 230Q341 144 541 240T990 250" stroke-width="2"/>
+  </g>
+  <rect width="900" height="320" filter="url(#ripple)" opacity=".54" style="mix-blend-mode:soft-light"/>
+  <rect width="900" height="320" fill="url(#grid)"/>
+  <g transform="translate(408 170) rotate(-18)">
+    <g filter="url(#spray)" fill="url(#foam)">
+      <path d="M-516-92-102-30V31L-530 86Q-326 22-170 6L-475 16-470-13-185-8Q-388-41-516-92"/>
+      <path d="M-420-143 115-33 159 0 118 34-450 126-235 75 60 28V-28L-268-92Z"/>
+    </g>
+    <use href="#hull" x="4" y="8" fill="#04243b" opacity=".52"/>
+    <use href="#hull" stroke="#bfdee3" stroke-width="2.5" fill="#233c4a"/>
+    <path fill="#d45732" d="M108-24Q130-21 150 0Q130 21 108 24ZM-144-20H-123V20H-144Z"/>
+    <path fill="#f1f7fa" d="M-120-28H-102V28H-120ZM122-12H126V12H122Z"/>
+    <path stroke="#7598a9" stroke-width="4" d="M-107-22V22"/>
+    <g transform="translate(-99 -27.5)">
+      <rect width="198" height="55" fill="#e9ad44"/>
+      <path fill="#267caa" d="M0 0h66v22H0zM99 0h33v44H99zM33 33h33v22H33zM165 22h33v33h-33z"/>
+      <path fill="#dff3ee" d="M33 11h33v33H33zM132 0h66v11h-66zM99 33h33v11H99z"/>
+      <path fill="#e46036" d="M0 33h33v22H0zM66 0h33v55H66zM132 11h66v11h-66zM132 22h33v33h-33z"/>
+      <rect width="198" height="55" fill="url(#decks)"/>
+    </g>
+  </g>
+  <g transform="translate(741 202) rotate(-42)">
+    <path d="M-232-72-14-12 22-10 43 0 22 10-8 15-232 75-60 11-196 3-194-6-59-9Z" fill="url(#foam)" filter="url(#spray)"/>
+    <path d="M-39-10Q20-18 46 0Q20 18-39 10Z" fill="#12364f" transform="translate(2 4)"/>
+    <path d="M-39-10Q20-18 46 0Q20 18-39 10Z" fill="#f5ffff"/>
+    <path d="M-30-6H-15V6H-30ZM0-8Q14-7 23 0Q14 7 0 8L5 0Z" fill="#2c546c"/>
+  </g>
+  <g transform="translate(159 93)">
+    <circle r="20" fill="none" stroke="#85deeb" opacity=".5"/>
+    <circle r="12" cx="2" cy="3" fill="#0a3446"/><circle r="11" fill="#fe6328"/><circle r="6" fill="#ffe5bf"/>
+  </g>
+  <g stroke="#8efcff" stroke-width="2" fill="none">
+    <path d="M255 91H561V248H255ZM704 165H779V239H704Z"/>
+    <path d="M145 79H173V107H145Z" stroke="#ffdb77"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="19" font-weight="bold" fill="#062d3e">
+    <path d="M254 90V61H326V90ZM703 164V135H775V164Z" fill="#8efcff"/>
+    <path fill="#ffdb77" d="M144 78V49H216V78Z"/>
+    <text x="267" y="82">boat</text><text x="716" y="156">boat</text><text x="157" y="70">buoy</text>
+  </g>
+</svg>

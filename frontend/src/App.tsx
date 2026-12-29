@@ -3,10 +3,9 @@
 import { useEffect, useState } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
-import { Stats } from '@/components/Stats';
-import { ToolsSection } from '@/components/ToolsSection';
-import { AISection } from '@/components/AISection';
+import { PlatformSection } from '@/components/PlatformSection';
 import { CasesSection } from '@/components/CasesSection';
+import { PartnersSection } from '@/components/PartnersSection';
 import { CTASection } from '@/components/CTASection';
 import { Footer } from '@/components/Footer';
 
@@ -19,35 +18,21 @@ export default function App() {
   }, [isDark]);
 
   useEffect(() => {
-    // The browser can resolve a shared fragment before React mounts its target.
-    const sectionId = window.location.hash.slice(1);
-    if (sectionId) document.getElementById(sectionId)?.scrollIntoView({ behavior: 'instant' });
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible');
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-    return () => io.disconnect();
+    // The sections mount after the initial request, including on bookmarked links.
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
   }, []);
 
   return (
-    <div className="min-h-screen bg-transparent text-slate-900 transition-colors duration-500 dark:bg-black dark:text-neutral-100">
+    <div id="top" className="min-h-screen text-slate-950 dark:text-slate-50">
       <Navbar isDark={isDark} onToggleTheme={() => setIsDark((current) => !current)} />
-      <Hero />
-      <Stats />
-      <ToolsSection />
-      <AISection />
-      <CasesSection />
-      <CTASection />
+      <main>
+        <Hero />
+        <PlatformSection />
+        <CasesSection />
+        <PartnersSection />
+        <CTASection />
+      </main>
       <Footer />
     </div>
   );
