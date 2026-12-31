@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, Check, Copy, Mail } from 'lucide-react';
 
-const email = 'di.wang@zeeyatech.com';
-const request = new URLSearchParams({
-  subject: 'Free annotation sample request',
-  body: 'Hello ZeeyaTech,\n\nI would like a free annotation sample.\n\nTask and data type:\nLabeling guidelines:\nOutput format:\nTarget date:\n',
-});
-const requestUrl = `mailto:${email}?${request.toString().replace(/\+/g, '%20')}`;
+import { composeEmail, email } from '@/lib/contact';
+
+const requestUrl = composeEmail(
+  'Free annotation sample request',
+  'Hello ZeeyaTech,\n\nI would like a free annotation sample.\n\nTask and data type:\nLabeling guidelines:\nOutput format:\nTarget date:\n',
+);
 
 export function SampleContact({ showDetailsLink = false }: { showDetailsLink?: boolean }) {
   const [feedback, setFeedback] = useState('');

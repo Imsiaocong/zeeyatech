@@ -6,15 +6,17 @@ const links = [
   ['#platform', 'Our platform'],
   ['#cases', 'Case studies'],
   ['#partners', 'Partners'],
+  ['#suppliers', 'Suppliers'],
   ['#cta', 'Contact'],
 ];
 
 type NavbarProps = {
+  suppliers: boolean;
   isDark: boolean;
   onToggleTheme: () => void;
 };
 
-export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
+export function Navbar({ isDark, onToggleTheme, suppliers }: NavbarProps) {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
@@ -47,10 +49,11 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
           className="icon-button order-last ml-2 md:hidden">
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
-        <ul id="site-links" className={cn('absolute inset-x-0 top-full flex-col border-b border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950 md:static md:mr-4 md:flex md:flex-row md:gap-8 md:border-0 md:bg-transparent md:p-0 md:dark:bg-transparent lg:mr-24 lg:gap-11', open ? 'flex' : 'hidden')}>
+        <ul id="site-links" className={cn('absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] flex-col overflow-auto border-b border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950 md:static md:flex md:flex-row md:gap-5 md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:dark:bg-transparent lg:mr-24 lg:gap-9', open ? 'flex' : 'hidden')}>
           {links.map(([href, label]) => (
             <li key={href}>
-              <a className="block px-2 py-3 text-sm font-medium text-slate-600 transition-colors hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 md:px-0"
+              <a className="block whitespace-nowrap px-2 py-3 text-sm font-medium text-slate-600 transition-colors hover:text-blue-600 aria-[current=page]:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 dark:aria-[current=page]:text-blue-400 md:px-0"
+                aria-current={suppliers && href === '#suppliers' ? 'page' : undefined}
                 href={href} onClick={() => setOpen(false)}>{label}</a>
             </li>
           ))}
